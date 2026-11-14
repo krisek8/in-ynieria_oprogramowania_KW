@@ -1,8 +1,10 @@
 package edu.io;
 
+import java.util.stream.IntStream;
+
 public class Board {
     public int size = 10;
-    private Token[][] grid;
+    private final Token[][] grid;
 
     public Board() {
         grid = new Token[size][size];
@@ -18,19 +20,14 @@ public class Board {
     }
 
     public void clean() {
-        for (int row = 0; row < size; row++) {
-            for (int col = 0; col < size; col++) {
-                grid[col][row] = new Token("・");
-            }
-        }
+        IntStream.range(0, size).forEach(row ->
+                IntStream.range(0, size).forEach(col ->
+                        grid[col][row] = new Token("・")));
     }
 
     public void display() {
-        for (int row = 0; row < size; row++) {
-            for (int col = 0; col < size; col++) {
-                System.out.print(grid[col][row].label + " ");
-            }
-            System.out.println();
-        }
+        IntStream.range(0, size).forEach(row ->
+                IntStream.range(0, size).forEach(col ->
+                        System.out.println(grid[col][row].label + " ")));
     }
 }
